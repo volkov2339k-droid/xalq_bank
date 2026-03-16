@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nomonova Yulduz - Xalq Banki</title>
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            margin: 0; padding: 0;
+            background-color: #000;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            display: flex; justify-content: center;
+            color: white;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 460px;
+            background-color: #000;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* ШАПКА С ВИДЕО */
+        .header-section {
+            width: 100%;
+            height: 250px;
+            position: relative;
+            background: #004d43;
+        }
+
+        /* Контейнер для обрезки видео */
+        .video-wrap {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        .video-wrap video {
+            width: 100%; height: 100%; object-fit: cover;
+            position: absolute; top: 0; left: 0; z-index: 1;
+        }
+
+        .video-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.2); z-index: 2;
+        }
+
+        .header-content {
+            position: relative; z-index: 3; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; padding-top: 40px;
+        }
+
+        .bank-logo {
+            width: 200px;
+            filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5));
+        }
+
+        /* КНОПКА ЛОКАЦИИ НА СТЫКЕ */
+        .location-tag {
+            position: absolute;
+            right: 30px;
+            bottom: 0; /* Прижимаем к низу шапки */
+            transform: translateY(50%); /* Опускаем ровно наполовину вниз */
+            z-index: 20;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .location-tag i {
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; background: #004d43;
+            width: 44px; height: 44px; border-radius: 50%;
+            color: white; border: 3px solid #000; /* Черная обводка для стыка */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .location-tag span {
+            display: block; font-size: 11px; color: white;
+            margin-top: 4px; font-weight: 400;
+        }
+
+        /* АВАТАР */
+        .avatar-box {
+            width: 150px; height: 150px; margin-top: -75px;
+            z-index: 15; border-radius: 50%; border: 4px solid #fff;
+            overflow: hidden; background: #222;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ИНФО */
+        .name { font-size: 28px; font-weight: 700; margin: 20px 0 5px; }
+        .bank-label { color: #c5a059; font-weight: 600; font-size: 16px; margin-bottom: 10px; }
+        .job { font-size: 14px; color: #ddd; text-align: center; padding: 0 40px; line-height: 1.5; }
+
+        /* СЕТКА ССЫЛОК */
+        .grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 20px; width: 85%; margin: 35px 0;
+        }
+        .grid-item {
+            text-decoration: none; color: white;
+            display: flex; flex-direction: column; align-items: center; font-size: 11px;
+        }
+        .icon-wrapper {
+            width: 60px; height: 60px; background: #004d43;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 22px; margin-bottom: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* КНОПКИ ДЕЙСТВИЙ */
+        .buttons { width: 90%; display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; }
+        .btn {
+            height: 55px; border-radius: 12px; text-decoration: none;
+            color: white; font-weight: 700; font-size: 14px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-green { background: #6ab36d; }
+        .btn-dark { background: #004d43; }
+        .btn-wide { grid-column: span 2; margin-top: 10px; background: #00423a; border: 1px solid #005a50; }
+
+        /* ГАЛЕРЕЯ */
+        .section-title {
+            width: 90%; color: #c5a059; font-size: 18px; font-weight: 700;
+            margin: 40px 0 15px; border-bottom: 1px solid #222; padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 10px; width: 90%; margin-bottom: 30px;
+        }
+        .gallery-item { width: 100%; height: 120px; border-radius: 8px; overflow: hidden; background: #111; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* О КОМПАНИИ */
+        .about-text {
+            width: 90%; font-size: 14px; color: #bbb; line-height: 1.6;
+            margin-bottom: 40px; text-align: justify;
+        }
+
+        /* ФУТЕР */
+        .footer { margin-bottom: 50px; text-align: center; width: 100%; }
+        .footer-line { width: 80%; height: 1px; background: #333; margin: 20px auto; position: relative; }
+        .footer-line i { position: absolute; top: -12px; left: calc(50% - 15px); background: #000; padding: 0 10px; color: white; }
+        .footer-text { font-weight: 900; letter-spacing: 1.5px; font-size: 18px; text-transform: uppercase; }
+
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header-section">
+        <!-- Видео-контейнер -->
+        <div class="video-wrap">
+            <video autoplay muted loop playsinline>
+                <source src="header.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+            <div class="header-content">
+                <img src="logo.png" class="bank-logo" alt="Xalq Banki">
+            </div>
+        </div>
+
+        <!-- Кнопка Location на линии стыка -->
+        <div class="location-tag">
+            <i class="fas fa-location-dot"></i>
+            <span>Location</span>
+        </div>
+    </div>
+
+    <!-- Аватар Юлдуз -->
+    <div class="avatar-box">
+        <img src="photo.jpg" alt="Nomonova Yulduz" onerror="this.src='https://ui-avatars.com/api/?name=N+Y&background=004d43&color=fff'">
+    </div>
+
+    <!-- Имя и Должность -->
+    <div class="name">Nomonova Yulduz</div>
+    <div class="bank-label">Xalq banki</div>
+    <div class="job">Marketing va kommunikatsiyalar direktori o&#39;rinbosari</div>
+
+    <!-- Сетка кнопок (6 штук) -->
+    <div class="grid">
+        <a href="tel:+998998103838" class="grid-item">
+            <div class="icon-wrapper"><i class="fas fa-phone"></i></div>
+            Call
+        </a>
+        <a href="mailto:Yulduz.nomonova@xb.uz" class="grid-item">
+            <div class="icon-wrapper"><i class="fas fa-envelope"></i></div>
+            Email
+        </a>
+        <a href="https://t.me/YNS_me" class="grid-item">
+            <div class="icon-wrapper"><i class="fab fa-telegram-plane"></i></div>
+            Telegram
+        </a>
+        <a href="https://www.linkedin.com/in/yulduz-nomonova-phd-1a95a9227/" class="grid-item">
+            <div class="icon-wrapper"><i class="fab fa-linkedin-in"></i></div>
+            LinkedIn
+        </a>
+        <a href="https://www.instagram.com/__miss_enigma/" class="grid-item">
+            <div class="icon-wrapper"><i class="fab fa-instagram"></i></div>
+            Instagram
+        </a>
+        <a href="https://www.facebook.com/search/top?q=Yulduz%20Soyibnazarovna" class="grid-item">
+            <div class="icon-wrapper"><i class="fab fa-facebook-f"></i></div>
+            Facebook
+        </a>
+    </div>
+
+    <!-- Главные кнопки -->
+    <div class="buttons">
+        <a href="contact.vcf" class="btn btn-green"><i class="fas fa-user-plus"></i> ADD TO CONTACTS</a>
+        <a href="#" class="btn btn-dark" id="shareBtn"><i class="fas fa-share-nodes"></i> SHARE</a>
+        <a href="https://www.xb.uz" class="btn btn-dark btn-wide">Website</a>
+    </div>
+
+    <!-- Галерея -->
+    <div class="section-title">Galereya</div>
+    <div class="gallery-grid">
+        <div class="gallery-item"><img src="bank1.jpg" alt="1" onerror="this.src='https://via.placeholder.com/200x120/111/fff?text=Xalq+Bank+1'"></div>
+        <div class="gallery-item"><img src="bank2.jpg" alt="2" onerror="this.src='https://via.placeholder.com/200x120/111/fff?text=Xalq+Bank+2'"></div>
+        <div class="gallery-item"><img src="bank3.jpg" alt="3" onerror="this.src='https://via.placeholder.com/200x120/111/fff?text=Xalq+Bank+3'"></div>
+        <div class="gallery-item"><img src="bank4.jpg" alt="4" onerror="this.src='https://via.placeholder.com/200x120/111/fff?text=Xalq+Bank+4'"></div>
+    </div>
+
+    <!-- О компании -->
+    <div class="section-title">Kompaniya haqida</div>
+    <div class="about-text">
+        Xalq banki — O&#39;zbekistonning eng qadimiy banklaridan biri bo&#39;lib, o&#39;z tarixini 1875-yildan boshlaydi. 
+        Bugungi kunda bank innovatsion texnologiyalarni joriy etish va mijozlarga ishonchli xizmat ko&#39;rsatish 
+        tamoyillariga sodiq holda faoliyat yuritmoqda.
+    </div>
+
+    <!-- Футер -->
+    <div class="footer">
+        <div class="footer-line"><i class="fas fa-building"></i></div>
+        <div class="footer-text">THE FIRST BANK OF UZBEKISTAN</div>
+    </div>
+</div>
+
+<script>
+    // Кнопка "Поделиться"
+    document.getElementById('shareBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        if (navigator.share) {
+            navigator.share({
+                title: 'Nomonova Yulduz - Xalq Banki',
+                url: window.location.href
+            });
+        } else {
+            alert("URL nusxalandi: " + window.location.href);
+        }
+    });
+</script>
+
+</body>
+</html>
